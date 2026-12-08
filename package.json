@@ -1,6 +1,6 @@
 {
   "name": "hood-api",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hosted market-data API for Robinhood Chain (chain ID 4663): Stock Tokens with Chainlink + DEX premium/discount, memecoin launchpads, multiplier-correct portfolios, cross-venue tokenized-equity spreads, and a real-time firehose. Free tier + x402-metered paid endpoints.",
   "keywords": [
     "robinhood",
