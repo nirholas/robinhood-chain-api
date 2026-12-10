@@ -18,7 +18,7 @@ hood-api is a deployable REST and WebSocket market-data API for Robinhood Chain 
 - `src/lib/`: `env.ts` (all configuration), `x402.ts` (prices and middleware), `errors.ts` (`{ error, hint, docs }` bodies), `cache.ts` (TTL cache), `firehose-session.ts` (HMAC session tokens).
 - `src/services/`: chain, stocks, coins, launches, equities, portfolio, multipliers, firehose hub.
 - `src/upstreams/`: RPC, Blockscout, DefiLlama, CoinGecko, DEX readers.
-- `openapi.json` is generated (`npm run openapi`). `docs/` is the static site (`index.html`, `samples.js`, `site.css`, `sitemap.xml`, `llms.txt`).
+- `openapi.json` is generated (`npm run openapi`), which also writes the same file to `docs/openapi.json`. `docs/` is the static site (`index.html`, `samples.js`, `site.css`, `sitemap.xml`, `llms.txt`, `openapi.json`).
 - Tests live in `test/`. Most hit real upstreams (no mocks); `test/errors.test.ts` is offline.
 
 ## Commands

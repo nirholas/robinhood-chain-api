@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { createApp } from '../src/app.js'
 import pkg from '../package.json' with { type: 'json' }
 
-/** Regenerates `openapi.json` from the live route definitions. Run after any route change. */
+/** Regenerates `openapi.json` (and its copy in `docs/`) from the live route definitions. Run after any route change. */
 const app = createApp()
 const doc = app.getOpenAPI31Document({
   openapi: '3.1.0',
@@ -20,6 +20,10 @@ const doc = app.getOpenAPI31Document({
   servers: [{ url: 'https://hood-api.example.com', description: 'Production (replace with your deployment URL)' }],
 })
 
-const outPath = fileURLToPath(new URL('../openapi.json', import.meta.url))
-writeFileSync(outPath, JSON.stringify(doc, null, 2) + '\n')
-console.log(`wrote ${outPath}`)
+const json = JSON.stringify(doc, null, 2) + '\n'
+// The repo root copy is the canonical file; docs/ carries the same bytes so the Pages site (served from docs/) can link it.
+for (const rel of ['../openapi.json', '../docs/openapi.json']) {
+  const outPath = fileURLToPath(new URL(rel, import.meta.url))
+  writeFileSync(outPath, json)
+  console.log(`wrote ${outPath}`)
+}
