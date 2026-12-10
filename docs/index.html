@@ -3,8 +3,33 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>hood-api — Market data for Robinhood Chain</title>
-<meta name="description" content="Hosted REST API for Robinhood Chain: Stock Tokens, memecoin launchpads, cross-venue equity spreads, and a real-time firehose. Free tier + x402 micropayments." />
+<title>hood-api: market-data API for Robinhood Chain (Stock Tokens, launchpads, x402)</title>
+<meta name="description" content="hood-api is a deployable REST and WebSocket API for Robinhood Chain (chain ID 4663): Stock Token prices against Chainlink and the DEX, NOXA and Odyssey launchpads, multiplier-correct portfolios, and a real-time firehose. Free endpoints plus x402 micropayments." />
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-api/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="hood-api" />
+<meta property="og:title" content="hood-api: market-data API for Robinhood Chain (Stock Tokens, launchpads, x402)" />
+<meta property="og:description" content="hood-api is a deployable REST and WebSocket API for Robinhood Chain (chain ID 4663): Stock Token prices against Chainlink and the DEX, NOXA and Odyssey launchpads, multiplier-correct portfolios, and a real-time firehose. Free endpoints plus x402 micropayments." />
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-api/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="hood-api: market-data API for Robinhood Chain (Stock Tokens, launchpads, x402)" />
+<meta name="twitter:description" content="hood-api is a deployable REST and WebSocket API for Robinhood Chain (chain ID 4663): Stock Token prices against Chainlink and the DEX, NOXA and Odyssey launchpads, multiplier-correct portfolios, and a real-time firehose. Free endpoints plus x402 micropayments." />
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "hood-api",
+  "description": "hood-api is a deployable REST and WebSocket API for Robinhood Chain (chain ID 4663): Stock Token prices against Chainlink and the DEX, NOXA and Odyssey launchpads, multiplier-correct portfolios, and a real-time firehose. Free endpoints plus x402 micropayments.",
+  "url": "https://nirholas.github.io/robinhood-chain-api/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Node.js ^22.20.0 || >=24.5.0",
+  "softwareVersion": "0.1.2",
+  "codeRepository": "https://github.com/nirholas/robinhood-chain-api",
+  "author": {
+    "@type": "Person",
+    "name": "nirholas",
+    "url": "https://github.com/nirholas"
+  }
+}</script>
 <link rel="stylesheet" href="site.css" />
 <script src="samples.js"></script>
 </head>
@@ -19,7 +44,7 @@
       <a href="#x402">x402</a>
       <a href="#pricing" class="hide-sm">Pricing</a>
       <a href="openapi.json">OpenAPI</a>
-      <a href="https://github.com/nirholas/hood-api">GitHub</a>
+      <a href="https://github.com/nirholas/robinhood-chain-api">GitHub</a>
     </div>
   </div>
 </nav>
@@ -30,7 +55,7 @@
     <h1>The market-data layer<br /><span class="grad">Robinhood Chain</span> was missing.</h1>
     <p class="lede">
       Stock Tokens priced against Chainlink <em>and</em> the DEX, with the real premium or discount between them.
-      Memecoin launchpads. Multiplier-correct portfolios. The only place that prices the same ticker across
+      Memecoin launchpads. Multiplier-correct portfolios. The same ticker compared across
       Robinhood Chain, xStocks, and Ondo Global Markets side by side. Free for the basics, metered with
       <a href="#x402">x402</a> for the deep stuff — no API keys, no subscriptions.
     </p>
@@ -69,7 +94,7 @@
 
   <section class="block" id="endpoints">
     <h2>Free endpoints</h2>
-    <p class="sub">IP-rate-limited, generous, no key required. Every response carries <code>asOf</code> + <code>source</code>.</p>
+    <p class="sub">No key required. Every response carries <code>asOf</code> + <code>source</code>.</p>
     <div id="free-endpoints"></div>
   </section>
 
@@ -118,7 +143,7 @@ console.log(portfolio.totalUsd)
 
   <section class="block" id="pricing">
     <h2>Pricing</h2>
-    <p class="sub">Free tier has no key and no quota beyond IP rate limits. Paid calls settle per-request — nothing to subscribe to, nothing to cancel.</p>
+    <p class="sub">Free tier needs no key. Paid calls settle per-request — nothing to subscribe to, nothing to cancel.</p>
     <div class="table-scroll">
       <table>
         <thead><tr><th>Endpoint</th><th>Tier</th><th>Price</th><th>What you get</th></tr></thead>
@@ -141,7 +166,7 @@ console.log(portfolio.totalUsd)
     <pre><code>{
   "error": "unknown_symbol",
   "hint": "\"NOPE\" is not a canonical Robinhood Chain Stock Token. List them at /v1/stocks.",
-  "docs": "https://nirholas.github.io/hood-api/#errors"
+  "docs": "https://nirholas.github.io/robinhood-chain-api/#errors"
 }</code></pre>
   </section>
 
@@ -158,8 +183,8 @@ console.log(portfolio.totalUsd)
 
 <footer>
   <div class="wrap">
-    <div>Apache-2.0 licensed. Built by <a href="https://x.com/nichxbt">nirholas</a> · <a href="https://three.ws">three.ws</a></div>
-    <div><a href="openapi.json">OpenAPI 3.1</a> · <a href="https://github.com/nirholas/hood-api">Source</a></div>
+    <div>Built by <a href="https://x.com/nichxbt">nirholas</a> · <a href="https://three.ws">three.ws</a></div>
+    <div><a href="openapi.json">OpenAPI 3.1</a> · <a href="https://github.com/nirholas/robinhood-chain-api">Source</a></div>
   </div>
 </footer>
 

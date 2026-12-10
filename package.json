@@ -1,8 +1,10 @@
 {
   "name": "hood-api",
   "version": "0.1.2",
-  "description": "Hosted market-data API for Robinhood Chain (chain ID 4663): Stock Tokens with Chainlink + DEX premium/discount, memecoin launchpads, multiplier-correct portfolios, cross-venue tokenized-equity spreads, and a real-time firehose. Free tier + x402-metered paid endpoints.",
+  "description": "hood-api: deployable REST and WebSocket market-data API for Robinhood Chain (chain ID 4663). Prices Stock Tokens against Chainlink and the DEX, tracks NOXA and Odyssey launchpads, values portfolios, streams a real-time firehose. Free endpoints plus x402 micropayments.",
   "keywords": [
+    "hood-api",
+    "hoodchain",
     "robinhood",
     "robinhood-chain",
     "stock-tokens",
@@ -11,7 +13,13 @@
     "x402",
     "usdg",
     "hono",
-    "api"
+    "api",
+    "rest-api",
+    "websocket",
+    "chainlink",
+    "uniswap-v3",
+    "evm",
+    "web3"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas (https://x.com/nichxbt)",

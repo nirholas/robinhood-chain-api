@@ -26,7 +26,7 @@ export function createApp() {
       {
         error: 'not_found',
         hint: `No route for ${c.req.method} ${c.req.path}. See /v1/openapi.json for the full endpoint list.`,
-        docs: 'https://nirholas.github.io/hood-api/',
+        docs: 'https://nirholas.github.io/robinhood-chain-api/',
       },
       404,
     ),
@@ -36,7 +36,7 @@ export function createApp() {
     if (err instanceof ApiError) return c.json(err.toBody(), err.status as 400 | 404 | 502 | 503)
     console.error('[hood-api] unhandled error:', err)
     return c.json(
-      { error: 'internal_error', hint: 'Unexpected server error. Please retry; if it persists, file an issue.', docs: 'https://github.com/nirholas/hood-api/issues' },
+      { error: 'internal_error', hint: 'Unexpected server error. Please retry; if it persists, file an issue.', docs: 'https://github.com/nirholas/robinhood-chain-api/issues' },
       500,
     )
   })
@@ -49,7 +49,7 @@ export function createApp() {
       description:
         'Hosted market-data API for Robinhood Chain (chain ID 4663): Stock Tokens with Chainlink + DEX ' +
         'premium/discount, memecoin launchpads, multiplier-correct portfolios, cross-venue tokenized-equity ' +
-        'spreads, and a real-time firehose. Free tier is IP-rate-limited; paid endpoints are metered via x402.',
+        'spreads, and a real-time firehose. Free endpoints need no key; paid endpoints are metered via x402.',
       license: { name: 'MIT' },
       contact: { name: 'nirholas', url: 'https://x.com/nichxbt' },
     },

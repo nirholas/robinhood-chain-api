@@ -1,0 +1,16 @@
+# hood-api
+
+> hood-api: deployable REST and WebSocket market-data API for Robinhood Chain (chain ID 4663). Prices Stock Tokens against Chainlink and the DEX, tracks NOXA and Odyssey launchpads, values portfolios, streams a real-time firehose. Free endpoints plus x402 micropayments.
+
+## Docs
+
+- [Documentation site](https://nirholas.github.io/robinhood-chain-api/): endpoints, live console, x402 payment flow, pricing and errors
+- [OpenAPI 3.1 document](https://nirholas.github.io/robinhood-chain-api/openapi.json)
+- [README](https://github.com/nirholas/robinhood-chain-api/blob/HEAD/README.md): install, usage, deploy and environment variables
+- [FAQ](https://github.com/nirholas/robinhood-chain-api/blob/HEAD/README.md#faq)
+- [Full text for LLMs](https://github.com/nirholas/robinhood-chain-api/blob/HEAD/llms-full.txt)
+
+## Project
+
+- [Source](https://github.com/nirholas/robinhood-chain-api)
+- [Issues](https://github.com/nirholas/robinhood-chain-api/issues)

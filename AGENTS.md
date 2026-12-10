@@ -1,56 +1,48 @@
 # AGENTS.md
 
-Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files actually in the tree, so trust it over guesses, and update it when the facts change.
+Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files in the tree, so trust it over guesses, and update it when the facts change.
 
 ## What this repository is
 
-Hosted market-data API for Robinhood Chain - Stock Tokens with Chainlink + DEX premium/discount, memecoin launchpads, portfolios, cross-venue spreads, real-time firehose. Free + x402-metered.
+hood-api is a deployable REST and WebSocket market-data API for Robinhood Chain (chain ID 4663, native token ETH). It prices Stock Tokens against Chainlink and the DEX, tracks NOXA and Odyssey launchpads, values portfolios, and streams a real-time firehose. Free endpoints need no key; paid endpoints are metered with x402 (USDC on Base or Base Sepolia).
 
-- Homepage: https://nirholas.github.io/robinhood-chain-api/
-- Source: https://github.com/nirholas/robinhood-chain-api
-- Primary language: TypeScript
-- License: Other (see the LICENSE file)
+- npm package: `hood-api`. Chain reads come from the `hoodchain` SDK (https://github.com/nirholas/robinhood-chain-sdk), installed from the checked-in tarball `hoodchain-0.1.0.tgz`.
+- Docs site (GitHub Pages, served from `docs/` on `main`): https://nirholas.github.io/robinhood-chain-api/
+- License: proprietary, see `LICENSE`. Do not change it.
 
-## Repository layout
+## Layout
 
-- `docs/`
-- `scripts/`
-- `src/`
-- `test/`
-- `README.md`
-- `LICENSE`
-- `package.json`
-- `Dockerfile`
-
-Tests live in `test/`. Add or update a test next to the code you change.
-
-## Setup
-
-```bash
-npm install
-```
+- `src/app.ts`: Hono app, CORS, error and 404 handlers, OpenAPI document at `/v1/openapi.json`.
+- `src/index.ts`: server entry, the `/v1/ws` WebSocket firehose, listens on `PORT`.
+- `src/routes/free.ts`, `src/routes/paid.ts`: route definitions (`@hono/zod-openapi`). Paid routes also check `paymentsEnabled()`.
+- `src/lib/`: `env.ts` (all configuration), `x402.ts` (prices and middleware), `errors.ts` (`{ error, hint, docs }` bodies), `cache.ts` (TTL cache), `firehose-session.ts` (HMAC session tokens).
+- `src/services/`: chain, stocks, coins, launches, equities, portfolio, multipliers, firehose hub.
+- `src/upstreams/`: RPC, Blockscout, DefiLlama, CoinGecko, DEX readers.
+- `openapi.json` is generated (`npm run openapi`). `docs/` is the static site (`index.html`, `samples.js`, `site.css`, `sitemap.xml`, `llms.txt`).
+- Tests live in `test/`. Most hit real upstreams (no mocks); `test/errors.test.ts` is offline.
 
 ## Commands
 
 | Task | Command |
 |---|---|
-| dev | `npm run dev` |
-| start | `npm start` |
-| build | `npm run build` |
-| test | `npm test` |
+| install | `npm install` |
+| dev (port 8787) | `npm run dev` |
 | typecheck | `npm run typecheck` |
-| build image | `docker build .` |
+| test | `npm test` |
+| x402 flow test | `npm run test:x402` |
+| build | `npm run build` |
+| regenerate OpenAPI | `npm run openapi` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run the typecheck and tests before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 
 ## Conventions
 
 - TypeScript runs in strict mode; do not loosen `tsconfig.json` to make an error go away.
-- `.env` files are gitignored; never commit credentials, and read configuration from environment variables.
-- Read the surrounding code before adding to it, and match its naming, file organisation and error-handling style.
-- Keep `README.md` accurate: if a change alters behaviour, commands or configuration, update the docs in the same commit.
-- Do not leave TODO comments, stub functions, placeholder data or commented-out code behind. Finish what you start or leave it out.
-- Small, focused commits with a subject line that describes the change, not the act of committing.
+- Every error response is `{ error, hint, docs }`; `docs` links must point at `https://nirholas.github.io/robinhood-chain-api/`.
+- Route changes need a matching `npm run openapi` run and a README endpoint-table update.
+- `.env` files are gitignored; never commit credentials. Configuration comes from environment variables read in `src/lib/env.ts`.
+- Do not leave TODO comments, stub functions, placeholder data or commented-out code behind.
+- Small, focused commits with a subject line that describes the change.
 
 ## Where to raise things
 

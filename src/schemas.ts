@@ -81,7 +81,7 @@ export const ErrorSchema = z
   .object({
     error: z.string().openapi({ example: 'unknown_symbol' }),
     hint: z.string().openapi({ example: 'Symbol not found in the Stock Token registry.' }),
-    docs: z.string().url().openapi({ example: 'https://nirholas.github.io/hood-api/#errors' }),
+    docs: z.string().url().openapi({ example: 'https://nirholas.github.io/robinhood-chain-api/#errors' }),
   })
   .openapi('ApiError')
 

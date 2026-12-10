@@ -12,7 +12,7 @@ export interface ApiErrorBody {
   docs: string
 }
 
-const DOCS_BASE = 'https://nirholas.github.io/hood-api'
+const DOCS_BASE = 'https://nirholas.github.io/robinhood-chain-api'
 
 /** Every HTTP status an ApiError can carry — a closed literal union so route handlers typecheck against `default`. */
 export type ApiErrorStatus = 400 | 401 | 404 | 451 | 500 | 502 | 503

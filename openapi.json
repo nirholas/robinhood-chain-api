@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "hood-api",
-    "version": "0.1.0",
-    "description": "Hosted market-data API for Robinhood Chain (chain ID 4663): Stock Tokens with Chainlink + DEX premium/discount, memecoin launchpads, multiplier-correct portfolios, cross-venue tokenized-equity spreads, and a real-time firehose. Free tier is IP-rate-limited; paid endpoints are metered via x402.",
+    "version": "0.1.2",
+    "description": "Hosted market-data API for Robinhood Chain (chain ID 4663): Stock Tokens with Chainlink + DEX premium/discount, memecoin launchpads, multiplier-correct portfolios, cross-venue tokenized-equity spreads, and a real-time firehose. Free endpoints need no key; paid endpoints are metered via x402.",
     "license": {
       "name": "MIT"
     },
@@ -34,7 +34,7 @@
           "docs": {
             "type": "string",
             "format": "uri",
-            "example": "https://nirholas.github.io/hood-api/#errors"
+            "example": "https://nirholas.github.io/robinhood-chain-api/#errors"
           }
         },
         "required": [
