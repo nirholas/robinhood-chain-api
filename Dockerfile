@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- full install + typecheck/build (needs devDependencies for tsc) ----
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json hoodchain-0.1.0.tgz ./
 # `hoodchain` isn't on the npm registry yet — package.json pins it to this
@@ -13,7 +13,7 @@ COPY scripts ./scripts
 RUN npm run build
 
 # ---- production-only node_modules (no typescript/vitest/tsx) ----
-FROM node:22-slim AS prod-deps
+FROM node:26-slim AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json hoodchain-0.1.0.tgz ./
 RUN npm install --omit=dev
